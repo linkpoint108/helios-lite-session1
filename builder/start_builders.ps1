@@ -1,0 +1,2 @@
+Start-Process -WindowStyle Hidden powershell -ArgumentList '-NoProfile -ExecutionPolicy Bypass -File "C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub\builder\builder_agent.ps1" -Inbox ".\builder\inbox1" -Name "builder1"'
+Start-Process -WindowStyle Hidden powershell -ArgumentList '-NoProfile -ExecutionPolicy Bypass -File "C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub\builder\builder_agent.ps1" -Inbox ".\builder\inbox2" -Name "builder2"'

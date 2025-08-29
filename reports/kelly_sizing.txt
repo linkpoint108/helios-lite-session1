@@ -1,0 +1,1 @@
+winp=0.55 rr=1.2 kelly=0.1750 size_cap=0.0200

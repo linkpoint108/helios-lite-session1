@@ -1,0 +1,4 @@
+src\helios\notify.py:11: E501 line too long (125 > 120)
+src\helios\notify.py:22: E501 line too long (174 > 120)
+src\helios\cortex\layer3.py:49: E501 line too long (130 > 120)
+src\helios\cortex\layer3.py:51: E501 line too long (137 > 120)

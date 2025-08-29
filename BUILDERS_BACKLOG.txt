@@ -1,0 +1,19 @@
+[WAVE 11 – Risk & KPIs]
+- Add risk report: exposure by symbol/timeframe; hitrate; avg gain/loss; payoff ratio; win streaks; loss streaks.
+- Compute rolling volatility of equity; drawdown table; Max DD date range.
+- Export KPI JSON (for dashboard): {total_ret, max_dd, sharpe_d, cagr_est, turnover, trade_count}.
+
+[WAVE 11 – Docs Auto-Refresh]
+- CLI: `python -m helios.docs --out reports\docs.html` (autogen system/config page).
+- Append current config (TOML/JSON) snapshot and strategy parameters.
+- Include links to latest reports.
+
+[WAVE 12 – Strategy Variants]
+- Break out by `symbol` and `timeframe` if present; per-variant equity + stats.
+- Per-variant PNG plots saved under reports\variants\.
+- Export variant leaderboard CSV sorted by Sharpe, then max DD.
+
+[WAVE 12 – Stability]
+- Add retry/backoff to data loaders where network fetch occurs.
+- Add schema guard: fail with helpful message if required columns missing.
+- Add CI-style smoke test: validate 10-row fixture through pipeline.

@@ -1,0 +1,1 @@
+{"action": "write", "path": "src/helios/demo/hello.py", "content": "print('hello from builder2')"}

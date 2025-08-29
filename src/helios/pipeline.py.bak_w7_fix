@@ -1,0 +1,158 @@
+﻿import os, csv, pathlib
+from datetime import datetime, timezone
+
+import pandas as pd
+
+from helios.layer1.ingest import load_prices
+from helios.layer2.zsignal import zscore_signal
+from helios.layer3.cortex_engine import decide
+from helios.utils.config import get_config
+from helios.utils.strategy import get_strategy
+from helios.risk.risk_toggle import apply_risk
+from helios.utils.chart_export import save_chart
+
+ROOT   = pathlib.Path(__file__).resolve().parents[2]
+LOGDIR = ROOT / "logs"
+LOGDIR.mkdir(parents=True, exist_ok=True)
+REP    = ROOT / "reports"; REP.mkdir(parents=True, exist_ok=True)
+
+DECISIONS_CSV = LOGDIR / "decisions.csv"
+PIPELINE_LOG  = LOGDIR / "pipeline_run.log"
+STATE_ENTRY   = LOGDIR / "entry.state"   # stores last entry price when not FLAT
+
+def log(msg: str) -> None:
+    t = datetime.now(timezone.utc).isoformat()
+    with PIPELINE_LOG.open("a", encoding="utf-8", errors="ignore") as f:
+        f.write(f"{t} | {msg}\n")
+
+def read_last_decision():
+    if not DECISIONS_CSV.exists():
+        return None
+    try:
+        rows = list(csv.DictReader(DECISIONS_CSV.open("r", encoding="utf-8", errors="ignore")))
+        return rows[-1] if rows else None
+    except Exception:
+        return None
+
+def write_decision_row(row: dict) -> None:
+    write_header = not DECISIONS_CSV.exists()
+    with DECISIONS_CSV.open("a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(row.keys()))
+        if write_header:
+            w.writeheader()
+        w.writerow(row)
+
+def set_entry_price(px: float|None, action: str):
+    """
+    Very simple entry tracking:
+    - On LONG/SHORT, remember entry price.
+    - On FLAT, clear entry.
+    """
+    if action in ("LONG","SHORT") and px:
+        STATE_ENTRY.write_text(f"{px}", encoding="utf-8")
+    elif action == "FLAT":
+        try: STATE_ENTRY.unlink()
+        except FileNotFoundError: pass
+
+def get_entry_price() -> float|None:
+    try:
+        if STATE_ENTRY.exists():
+            txt = STATE_ENTRY.read_text(encoding="utf-8").strip()
+            return float(txt) if txt else None
+    except Exception:
+        pass
+    return None
+
+def enrich_for_chart(df: pd.DataFrame, window: int, z_thresh: float) -> pd.DataFrame:
+    d = df.copy()
+    d["mean"]  = d["price"].rolling(window=window, min_periods=max(2, window//2)).mean()
+    d["std"]   = d["price"].rolling(window=window, min_periods=max(2, window//2)).std(ddof=0)
+    d["z"]     = (d["price"] - d["mean"]) / d["std"].replace(0, pd.NA)
+    d["upper"] = d["mean"] + z_thresh * d["std"]
+    d["lower"] = d["mean"] - z_thresh * d["std"]
+    return d
+
+def main():
+    # RISK_HALT_PATCH
+    try:
+        if (ROOT / "logs" / "risk_halt.flag").exists():
+            log("HALT risk_halt.flag present; skipping")
+            print("HALT: risk halt flag present")
+            return
+    except Exception:
+        pass
+
+    cfg = get_config()
+    strat_name = os.environ.get("HELIOS_STRATEGY", "default")
+    strat = get_strategy(strat_name) or {}
+    # Effective params: config base -> strategy overlay -> env overrides already applied by get_config()
+    window   = int(strat.get("window", cfg.get("window", 20)))
+    z_thresh = float(strat.get("z",      cfg.get("z", 2.0)))
+
+    stop_loss_pct   = float(strat.get("stop_loss_pct", -0.05))
+    take_profit_pct = float(strat.get("take_profit_pct", 0.08))
+    halt_on_loss    = bool(strat.get("halt_on_loss", True))
+
+    in_csv = cfg.get("input", os.environ.get("HELIOS_INPUT", r"data\data_probe.csv"))
+
+    try:
+        # Load & compute signal
+        df = load_prices(in_csv)
+        chart_df = enrich_for_chart(df, window=window, z_thresh=z_thresh)
+
+        sig = zscore_signal(df, z_thresh=z_thresh)
+        dec = decide(sig)
+
+        # Post-decision risk check (uses remembered entry)
+        entry_px = get_entry_price() or (float(sig.price) if dec.action in ("LONG","SHORT") else None)
+        risk_event = ""
+        risk_note  = ""
+        if entry_px:
+            r = apply_risk(price=float(sig.price), entry=float(entry_px),
+                           stop_loss_pct=stop_loss_pct, take_profit_pct=take_profit_pct, halt_on_loss=halt_on_loss)
+            if r:
+                risk_event, risk_note = r  # "STOP"/"TAKE", text
+
+        # Persist entry state depending on action / risk event
+        final_action = dec.action
+        # If risk says STOP, force FLAT
+        if risk_event == "STOP":
+            final_action = "FLAT"
+        # TAKE just annotates; leave action as-is
+        set_entry_price(float(sig.price), final_action)
+
+        # Write decision row
+        last_ts = str(df.iloc[-1].get("ts_utc", ""))
+        row = {
+            "ts_utc": last_ts,
+            "price": f"{sig.price:.8g}",
+            "mean": f"{sig.mean:.8g}",
+            "std": f"{sig.std:.8g}",
+            "z": f"{sig.z:.6g}",
+            "action": final_action,
+            "confidence": f"{dec.confidence:.3f}",
+            "reason": dec.reason,
+            "strategy": strat_name,
+            "window": window,
+            "z_thresh": z_thresh,
+            "risk_event": risk_event,
+            "risk_note": risk_note
+        }
+        write_decision_row(row)
+
+        # Chart export (safe if matplotlib available)
+        try:
+            save_chart(chart_df.tail(min(300, len(chart_df))), out_path=str(REP/"last_chart.png"))
+        except Exception:
+            pass
+
+        # Log & print
+        log(f"OK strat={strat_name} action={final_action} conf={dec.confidence:.3f} z={sig.z:.3f} file={in_csv} risk={risk_event or 'NONE'}")
+        print(f"DECISION {final_action} conf={dec.confidence:.3f} z={sig.z:.3f} risk={risk_event or 'NONE'} reason='{dec.reason}'")
+
+    except Exception as e:
+        log(f"ERROR {e!r}")
+        raise
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,6 @@
+﻿# Helios-Lite configuration (valid TOML)
+input = "data\\data_probe.csv"
+window = 20
+z = 2.0
+fee_bps = 5
+slip_bps = 3

@@ -1,0 +1,21 @@
+﻿# Example strategy presets (TOML)
+[strategy.default]
+window = 20
+z = 2.0
+stop_loss_pct = -0.05
+take_profit_pct = 0.08
+halt_on_loss = true
+
+[strategy.fast]
+window = 10
+z = 1.5
+stop_loss_pct = -0.03
+take_profit_pct = 0.05
+halt_on_loss = false
+
+[strategy.slow]
+window = 50
+z = 2.5
+stop_loss_pct = -0.07
+take_profit_pct = 0.12
+halt_on_loss = true

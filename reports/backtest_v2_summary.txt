@@ -1,0 +1,4 @@
+final_equity=10000.00
+max_drawdown=0.0000
+fee_bps=5
+slip_bps=3

@@ -1,0 +1,27 @@
+# venvs
+.venv/
+.venv-agent/
+.venv-agent311/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# Logs & reports
+logs/runlogs/
+logs/*.parquet
+logs/daily/archive_*.zip
+reports/*.png
+reports/equity_*.csv
+reports/variant_*.csv
+reports/health_snapshot.json
+reports/heartbeat.json
+reports/alerts/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
