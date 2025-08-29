@@ -22,46 +22,48 @@ def connect_db():
     return con
 
 def resolve_script(script_rel):
-    # Try a series of candidates (handles .py vs .py.py and inbox→done)
     rel = script_rel.replace("/", "\\")
     base = rel
-    candidates = []
-
-    # as given
-    candidates.append(base)
-
-    # if no extension, try .py and .py.py
+    candidates = [base]
     root, ext = os.path.splitext(base)
     if ext.lower() != ".py":
         candidates.append(root + ".py")
     if not base.endswith(".py.py"):
-        candidates.append(base + ".py")      # e.g. ...\A14_data_csv_to_parquet.py.py if already had .py
-        candidates.append(root + ".py.py")   # e.g. ...\A14_data_csv_to_parquet.py.py
-
-    # map inboxX → doneX and try .py.py
+        candidates.append(base + ".py")
+        candidates.append(root + ".py.py")
     for letter in ("A","B","C"):
         inbox = f"builder\\inbox{letter}\\"
         done  = f"builder\\done{letter}\\"
         if base.startswith(inbox):
             stem = base[len(inbox):]
-            stem_root, stem_ext = os.path.splitext(stem)
-            # prefer .py.py inside done
+            stem_root, _ = os.path.splitext(stem)
             candidates.append(done + stem_root + ".py.py")
-            # also try as-is
             candidates.append(done + stem)
-
-    # Return the first that exists
     for c in candidates:
         full = os.path.normpath(os.path.join(PROJ, c))
         if os.path.isfile(full):
             return full
     return None
 
+def claim_one(con):
+    while True:
+        cur = con.cursor()
+        cur.execute("SELECT id, path, attempts FROM tasks WHERE status='queued' AND grp=? ORDER BY created_at LIMIT 1", (GROUP,))
+        row = cur.fetchone()
+        if not row:
+            return None
+        tid, tpath, attempts = row
+        now = time.time()
+        cur.execute("UPDATE tasks SET status='in_progress', started_at=?, attempts=attempts+1 WHERE id=? AND status='queued'", (now, tid))
+        if cur.rowcount == 1:
+            con.commit()
+            return (tid, tpath, attempts + 1)
+        con.rollback()
+
 def run_task(script_rel):
     resolved = resolve_script(script_rel)
     if not resolved:
         return (127, "script not found after resolution: {0}".format(script_rel))
-
     task_log = os.path.join(LOGD, "task_{0}_{1}_{2}.log".format(GROUP, os.path.basename(resolved), int(time.time())))
     CREATE_NO_WINDOW = 0x08000000
     try:
@@ -77,10 +79,18 @@ def run_task(script_rel):
 
 def complete(con, tid, rc, info):
     now = time.time()
+    cur = con.cursor()
+    cur.execute("SELECT attempts FROM tasks WHERE id=?", (tid,))
+    row = cur.fetchone()
+    attempts = (row[0] if row else 1)
     if rc == 0:
-        con.execute("UPDATE tasks SET status='done', finished_at=?, last_error=NULL WHERE id=?", (now, tid))
+        cur.execute("UPDATE tasks SET status='done', finished_at=?, last_error=NULL WHERE id=?", (now, tid))
     else:
-        con.execute("UPDATE tasks SET status='failed', finished_at=?, last_error=? WHERE id=?", (now, str(info)[:1000], tid))
+        # retry up to 2 times => attempts 1..2 will requeue; attempt>=3 fails
+        new_status = 'queued' if attempts < 3 else 'failed'
+        cur.execute("UPDATE tasks SET status=?, finished_at=?, last_error=? WHERE id=?", (new_status, now, str(info)[:1000], tid))
+        if new_status == 'queued':
+            log("[retry] id={0} attempts={1} requeued".format(tid, attempts))
     con.commit()
 
 def main():
@@ -93,25 +103,15 @@ def main():
         return 1
     while True:
         con = connect_db()
-        cur = con.cursor()
-        cur.execute("SELECT id, path, attempts FROM tasks WHERE status='queued' AND grp=? ORDER BY created_at LIMIT 1", (GROUP,))
-        row = cur.fetchone()
-        if not row:
-            con.close()
+        job = claim_one(con)
+        con.close()
+        if not job:
             time.sleep(3)
             continue
-        tid, script_rel, attempts = row
-        now = time.time()
-        cur.execute("UPDATE tasks SET status='in_progress', started_at=?, attempts=attempts+1 WHERE id=? AND status='queued'", (now, tid))
-        claimed = (cur.rowcount == 1)
-        con.commit(); con.close()
-        if not claimed:
-            continue
-
-        log("[claim] id={0} path={1} attempts={2}".format(tid, script_rel, attempts+1))
+        tid, script_rel, attempts = job
+        log("[claim] id={0} path={1} attempts={2}".format(tid, script_rel, attempts))
         rc, info = run_task(script_rel)
         log("[done]  id={0} rc={1} info={2}".format(tid, rc, info))
-
         con = connect_db()
         complete(con, tid, rc, info)
         con.close()
