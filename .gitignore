@@ -25,3 +25,4 @@ reports/alerts/
 .DS_Store
 Thumbs.db
 .vscode/
+.env
