@@ -1,0 +1,21 @@
+# Default: text files normalized, LF in repo
+* text=auto
+
+# Python & configs -> LF
+*.py  text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.md   text eol=lf
+*.csv  text eol=lf
+
+# Windows scripts -> CRLF on checkout
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary
+*.parquet binary
+*.png binary
+*.zip binary

@@ -1,4 +1,13 @@
-﻿import os, sqlite3, time, subprocess, sys, pathlib
+﻿# --- HELIOS_DB_OVERRIDE START ---
+# Force queue DB to absolute path if HELIOS_QUEUE_DB is set (or use our known default)
+import os as _os
+try:
+    _DEFAULT_DB = DB  # keep original if present
+except NameError:
+    _DEFAULT_DB = None
+DB = _os.environ.get("HELIOS_QUEUE_DB", _DEFAULT_DB) or r"C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub\.helios\queue.db"
+# --- HELIOS_DB_OVERRIDE END ---
+import os, sqlite3, time, subprocess, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DB   = ROOT / ".helios" / "queue.db"
@@ -60,3 +69,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
