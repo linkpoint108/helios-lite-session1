@@ -26,3 +26,16 @@ reports/alerts/
 Thumbs.db
 .vscode/
 .env
+# --- Helios runtime (auto) ---
+/.helios/*.db
+/.helios/*.lock
+/logs/**/*
+!/logs/daily/**/*
+/reports/alerts/**/*
+/reports/heartbeat.json
+/reports/health_summary.txt
+/reports/lint_stub.txt
+/dist/**/*
+*.parquet
+*.bak*
+*.zip
