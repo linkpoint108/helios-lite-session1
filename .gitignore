@@ -39,3 +39,10 @@ Thumbs.db
 *.parquet
 *.bak*
 *.zip
+/builder/inboxA/**/*
+/builder/inboxB/**/*
+/builder/inboxC/**/*
+/builder/doneA/**/*
+/builder/doneB/**/*
+/builder/doneC/**/*
+/builder/failed/**/*
