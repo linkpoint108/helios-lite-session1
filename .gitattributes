@@ -1,20 +1,18 @@
-# Default: normalize text, don't force checkout EOL
-* text=auto
+# Keep this file LF to avoid warnings
+.gitattributes     text eol=lf
 
-# Scripts: CRLF
-*.ps1  text eol=crlf
-*.psm1 text eol=crlf
-*.psd1 text eol=crlf
-*.cmd  text eol=crlf
-*.bat  text eol=crlf
-*.vbs  text eol=crlf
+# Windows scripts (CRLF in working tree)
+*.ps1              text eol=crlf
+*.psm1             text eol=crlf
+*.psd1             text eol=crlf
+*.cmd              text eol=crlf
+*.bat              text eol=crlf
+*.vbs              text eol=crlf
 
-# Code & configs: LF
-*.py    text eol=lf
-*.json  text eol=lf
-*.yml   text eol=lf
-*.yaml  text eol=lf
-*.toml  text eol=lf*.yaml  text eol=lf
-*.toml  text eol=lf
-
-.gitattributes text eol=lf
+# Code & configs (LF in working tree)
+*.py               text eol=lf
+*.json             text eol=lf
+*.yml              text eol=lf
+*.yaml             text eol=lf
+*.toml             text eol=lf
+.editorconfig      text eol=lf
