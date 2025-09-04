@@ -1,13 +1,17 @@
-* text=auto eol=crlf
+# Default: normalize text, don't force checkout EOL
+* text=auto
 
-# Scripts stay CRLF in working tree
+# Scripts: CRLF
 *.ps1  text eol=crlf
+*.psm1 text eol=crlf
+*.psd1 text eol=crlf
 *.cmd  text eol=crlf
 *.bat  text eol=crlf
+*.vbs  text eol=crlf
 
-# Code normalized (LF in repo, native checkout on Windows -> CRLF)
-*.py   text
-*.json text
-*.yml  text
-*.yaml text
-*.toml text
+# Code & configs: LF
+*.py    text eol=lf
+*.json  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.toml  text eol=lf
