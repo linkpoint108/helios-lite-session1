@@ -1,3 +1,3 @@
 Set sh = CreateObject("WScript.Shell")
-cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File ""C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub\run_worker_guard.ps1"""
+cmd = """C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub\.venv-agent\Scripts\pythonw.exe"" ""C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub\tools\worker_guard.py"""
 sh.Run cmd, 0, False
