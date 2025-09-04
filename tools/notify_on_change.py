@@ -1,4 +1,4 @@
-﻿import csv, json, os, pathlib, sys, time, urllib.request
+import csv, json, os, pathlib, sys, time, urllib.request
 from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]

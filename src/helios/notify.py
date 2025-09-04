@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 import os, smtplib, ssl, requests
 from email.message import EmailMessage
 

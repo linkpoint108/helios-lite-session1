@@ -1,4 +1,4 @@
-﻿import pathlib
+import pathlib
 from helios.utils.config import get_config
 try:
     from helios.utils.strategy import get_strategy

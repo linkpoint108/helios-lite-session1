@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 src = Path("src"); out = Path("reports/lint_stub.txt")
 viol = []
 for p in src.rglob("*.py"):

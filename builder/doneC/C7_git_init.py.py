@@ -1,4 +1,4 @@
-﻿import subprocess, pathlib
+import subprocess, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 try:
     subprocess.run(["git","rev-parse","--is-inside-work-tree"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)

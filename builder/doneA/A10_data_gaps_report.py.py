@@ -1,4 +1,4 @@
-﻿import csv, pathlib
+import csv, pathlib
 from datetime import datetime, timezone
 p = pathlib.Path("logs/decisions.csv")
 rows = list(csv.DictReader(p.open("r",encoding="utf-8",errors="ignore"))) if p.exists() else []

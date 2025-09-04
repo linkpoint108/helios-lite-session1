@@ -1,4 +1,4 @@
-﻿import csv, pathlib, random, math
+import csv, pathlib, random, math
 from datetime import datetime, timedelta, timezone
 OUT = pathlib.Path("data/synth_probe.csv")
 if OUT.exists():

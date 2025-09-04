@@ -1,4 +1,4 @@
-﻿import sys
+import sys
 try:
     import helios
     print("Smoke test: import success ✅")

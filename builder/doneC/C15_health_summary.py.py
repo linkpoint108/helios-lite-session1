@@ -1,4 +1,4 @@
-﻿import pathlib, os, csv, time
+import pathlib, os, csv, time
 ROOT=pathlib.Path("."); LOGS=ROOT/"logs"; REP=ROOT/"reports"
 LOGS.mkdir(exist_ok=True); REP.mkdir(exist_ok=True)
 def age_min(p): 

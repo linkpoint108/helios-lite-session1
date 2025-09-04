@@ -1,4 +1,4 @@
-﻿param([ValidateSet("start","stop","status","enqueue")]$Action = "status")
+param([ValidateSet("start","stop","status","enqueue")]$Action = "status")
 
 # project root = parent of the /scripts folder
 $proj = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)

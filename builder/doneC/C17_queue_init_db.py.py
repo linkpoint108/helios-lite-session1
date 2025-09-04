@@ -1,4 +1,4 @@
-﻿import sqlite3, pathlib, time
+import sqlite3, pathlib, time
 DB = pathlib.Path(".helios/queue.db"); DB.parent.mkdir(exist_ok=True, parents=True)
 con = sqlite3.connect(DB)
 cur = con.cursor()

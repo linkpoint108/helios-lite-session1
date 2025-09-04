@@ -1,4 +1,4 @@
-﻿param([ValidateSet("LONG","SHORT","FLAT")][string]$Action = "LONG")
+param([ValidateSet("LONG","SHORT","FLAT")][string]$Action = "LONG")
 
 New-Item -ItemType Directory -Force logs | Out-Null
 $ts = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")

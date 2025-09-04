@@ -1,4 +1,4 @@
-﻿param([switch]$VerboseLog=$false)
+param([switch]$VerboseLog=$false)
 
 $ErrorActionPreference = "Stop"
 $proj = "C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub"

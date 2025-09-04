@@ -1,4 +1,4 @@
-﻿import csv, pathlib, math
+import csv, pathlib, math
 from datetime import datetime, timezone
 IN = pathlib.Path("data/data_probe.csv")
 OUT = pathlib.Path("reports/outlier_report.txt")

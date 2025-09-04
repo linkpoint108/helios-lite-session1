@@ -1,4 +1,4 @@
-﻿$proj = Split-Path -Parent $MyInvocation.MyCommand.Path
+$proj = Split-Path -Parent $MyInvocation.MyCommand.Path
 $names = @("builder-A-L12","builder-B-L34","builder-C-L56")
 foreach ($n in $names) {
   $job = Get-Job -Name $n -ErrorAction SilentlyContinue

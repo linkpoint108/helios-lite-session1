@@ -1,4 +1,4 @@
-﻿import csv, pathlib
+import csv, pathlib
 DOCS=pathlib.Path("docs"); DOCS.mkdir(exist_ok=True)
 E4=pathlib.Path("logs/equity_v4.csv")
 E3=pathlib.Path("logs/equity_v3.csv")

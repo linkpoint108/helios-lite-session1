@@ -1,4 +1,4 @@
-﻿param(
+param(
   [string]$Inbox = ".\builder\inbox1",
   [string]$Name  = "builder1"
 )

@@ -1,4 +1,4 @@
-﻿import csv, pathlib
+import csv, pathlib
 LOGS=pathlib.Path("logs"); REP=pathlib.Path("reports"); REP.mkdir(exist_ok=True)
 dec = LOGS/"decisions.csv"; eq = LOGS/"equity_v2.csv"; out = REP/"dashboard_timeseries.csv"
 rows_dec = list(csv.DictReader(dec.open("r",encoding="utf-8",errors="ignore"))) if dec.exists() else []

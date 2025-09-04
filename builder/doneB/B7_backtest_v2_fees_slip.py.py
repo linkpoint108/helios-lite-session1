@@ -1,4 +1,4 @@
-﻿import csv, pathlib, math
+import csv, pathlib, math
 LOGS = pathlib.Path("logs")
 dec = LOGS / "decisions.csv"
 eq = LOGS / "equity_v2.csv"

@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 import os, time, pathlib
 PROJ = r"C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub"
 RUNLOGS = pathlib.Path(PROJ)/"logs"/"runlogs"

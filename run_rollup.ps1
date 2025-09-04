@@ -1,4 +1,4 @@
-﻿param()
+param()
 $ErrorActionPreference = "Stop"
 $proj   = "C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub"
 $py     = Join-Path $proj ".venv-agent\Scripts\python.exe"

@@ -1,4 +1,4 @@
-﻿import os, pathlib
+import os, pathlib
 try:
     import tomllib
 except Exception:

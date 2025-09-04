@@ -1,4 +1,4 @@
-﻿import argparse, sys, time, subprocess, pathlib
+import argparse, sys, time, subprocess, pathlib
 
 def main():
     p = argparse.ArgumentParser()

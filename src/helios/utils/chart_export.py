@@ -1,4 +1,4 @@
-﻿import pathlib
+import pathlib
 def save_chart(df, out_path="reports/last_chart.png"):
     try:
         import matplotlib

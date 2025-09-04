@@ -1,4 +1,4 @@
-﻿import os, time, csv, pathlib, tempfile
+import os, time, csv, pathlib, tempfile
 from contextlib import contextmanager
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]

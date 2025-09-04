@@ -1,4 +1,4 @@
-﻿from helios.layer3.cortex_engine import decide
+from helios.layer3.cortex_engine import decide
 from types import SimpleNamespace as NS
 lines=["z,conf"]
 for z in [x/10 for x in range(0,51)]:

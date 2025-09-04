@@ -1,4 +1,4 @@
-﻿import sys, csv, pathlib, statistics as st
+import sys, csv, pathlib, statistics as st
 from helios.layer1.ingest import load_prices
 p = pathlib.Path("data/data_probe.csv")
 df = load_prices(str(p))

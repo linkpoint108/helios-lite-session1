@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 import argparse, sys, pathlib, json
 
 def main(argv=None):

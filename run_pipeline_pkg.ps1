@@ -1,4 +1,4 @@
-﻿param(
+param(
   [string]$Proj = "$env:USERPROFILE\Documents\helios-lite-session1\agent_hub"
 )
 $ErrorActionPreference = "Stop"

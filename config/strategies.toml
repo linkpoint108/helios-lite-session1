@@ -1,4 +1,4 @@
-﻿# Example strategy presets (TOML)
+# Example strategy presets (TOML)
 [strategy.default]
 window = 20
 z = 2.0

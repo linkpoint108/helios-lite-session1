@@ -1,4 +1,4 @@
-﻿import csv, pathlib, statistics as st
+import csv, pathlib, statistics as st
 LOGS = pathlib.Path("logs")
 fills = LOGS/"fills.csv"; eq = LOGS/"equity.csv"
 pnl = []

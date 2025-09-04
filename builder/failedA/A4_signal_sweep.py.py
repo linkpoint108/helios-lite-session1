@@ -1,4 +1,4 @@
-﻿import pandas as pd, pathlib
+import pandas as pd, pathlib
 from helios.layer1.ingest import load_prices
 from helios.layer2.zsignal import zscore_signal
 df = load_prices("data/data_probe.csv")

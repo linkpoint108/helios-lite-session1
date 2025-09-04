@@ -1,4 +1,4 @@
-﻿# --- HELIOS_DB_OVERRIDE START ---
+# --- HELIOS_DB_OVERRIDE START ---
 # Force queue DB to absolute path if HELIOS_QUEUE_DB is set (or use our known default)
 import os as _os
 try:

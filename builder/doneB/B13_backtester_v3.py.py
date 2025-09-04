@@ -1,4 +1,4 @@
-﻿import csv, pathlib, math, statistics as st, json
+import csv, pathlib, math, statistics as st, json
 from datetime import datetime, timezone
 from helios.utils.io_utils import write_text_atomic, append_csv_atomic
 

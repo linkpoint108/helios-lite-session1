@@ -1,4 +1,4 @@
-﻿import pathlib
+import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 MAIN = ROOT / "src" / "helios" / "__main__.py"
 CODE = r"""

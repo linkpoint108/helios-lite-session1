@@ -1,4 +1,4 @@
-﻿Add-Type -Namespace Win -Name Native -MemberDefinition @"
+Add-Type -Namespace Win -Name Native -MemberDefinition @"
   using System;
   using System.Runtime.InteropServices;
   public static class Native {

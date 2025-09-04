@@ -1,4 +1,4 @@
-﻿import math, pathlib, csv
+import math, pathlib, csv
 WINP=0.55; RR=1.2  # placeholders
 kelly = max(0.0, WINP - (1-WINP)/RR)
 f = min(0.02, kelly)  # cap at 2%

@@ -1,4 +1,4 @@
-﻿$proj = "C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub"
+$proj = "C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub"
 $log  = Join-Path $proj "logs\health_check.log"
 $now  = Get-Date
 $cut  = $now.AddMinutes(-3)

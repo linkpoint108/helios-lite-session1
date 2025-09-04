@@ -1,4 +1,4 @@
-﻿import csv, pathlib, collections
+import csv, pathlib, collections
 LOGS=pathlib.Path("logs"); REP=pathlib.Path("reports"); REP.mkdir(exist_ok=True)
 p=LOGS/"decisions.csv"
 rows=list(csv.DictReader(p.open("r",encoding="utf-8",errors="ignore"))) if p.exists() else []

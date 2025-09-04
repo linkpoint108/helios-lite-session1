@@ -1,4 +1,4 @@
-﻿import pathlib, sys
+import pathlib, sys
 try:
     import pandas as pd
 except Exception as e:

@@ -1,4 +1,4 @@
-﻿import os, sqlite3, time
+import os, sqlite3, time
 PROJ = r"C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub"
 DB   = os.path.join(PROJ, ".helios", "queue.db")
 now  = time.time()

@@ -1,4 +1,4 @@
-﻿import pathlib, chardet
+import pathlib, chardet
 p = pathlib.Path("data/data_probe.csv")
 raw = p.read_bytes()
 enc = chardet.detect(raw).get("encoding","utf-8") if raw else "utf-8"

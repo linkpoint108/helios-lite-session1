@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 import argparse, csv, sys
 from datetime import datetime, timezone
 from pathlib import Path

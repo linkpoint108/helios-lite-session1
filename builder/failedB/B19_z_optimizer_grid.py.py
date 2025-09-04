@@ -1,4 +1,4 @@
-﻿from helios.layer1.ingest import load_prices
+from helios.layer1.ingest import load_prices
 from helios.layer2.zsignal import zscore_signal
 import csv, pathlib, statistics as st
 import pandas as pd

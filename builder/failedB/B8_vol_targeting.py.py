@@ -1,4 +1,4 @@
-﻿import pandas as pd, pathlib, math
+import pandas as pd, pathlib, math
 from helios.layer1.ingest import load_prices
 df = load_prices("data/data_probe.csv")
 ret = df["price"].pct_change().dropna()

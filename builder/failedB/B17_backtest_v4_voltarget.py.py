@@ -1,4 +1,4 @@
-﻿import csv, pathlib, statistics as st, json
+import csv, pathlib, statistics as st, json
 from helios.layer1.ingest import load_prices
 from helios.layer2.zsignal import zscore_signal
 

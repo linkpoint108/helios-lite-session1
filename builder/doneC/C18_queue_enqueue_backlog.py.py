@@ -1,4 +1,4 @@
-﻿import sqlite3, pathlib, time
+import sqlite3, pathlib, time
 ROOT=pathlib.Path("."); DB=ROOT/".helios/queue.db"
 con = sqlite3.connect(DB); cur = con.cursor()
 def enqueue(grp, folder):

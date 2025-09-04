@@ -1,4 +1,4 @@
-﻿param([ValidateSet("start","stop")]$Action)
+param([ValidateSet("start","stop")]$Action)
 
 $proj = Split-Path -Parent $MyInvocation.MyCommand.Path
 $taskPipe = "Helios-Pipeline-Minutely"

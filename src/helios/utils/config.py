@@ -1,4 +1,4 @@
-﻿import os, pathlib
+import os, pathlib
 try:
     import tomllib
 except Exception:  # Python <3.11 won't have tomllib

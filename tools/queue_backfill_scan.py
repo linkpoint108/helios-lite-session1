@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 import os, time, sqlite3, glob, sys
 PROJ = r"C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub"
 DB   = os.path.join(PROJ, ".helios", "queue.db")

@@ -1,4 +1,4 @@
-﻿import pathlib, os
+import pathlib, os
 LOGS=pathlib.Path("logs"); LOGS.mkdir(exist_ok=True)
 patterns=["pipeline_run.*.bad","*.err.txt","*.tmp"]
 keep=5

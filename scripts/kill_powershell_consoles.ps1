@@ -1,4 +1,4 @@
-﻿Add-Type -Namespace Win32 -Name Native -MemberDefinition @"
+Add-Type -Namespace Win32 -Name Native -MemberDefinition @"
     using System;
     using System.Runtime.InteropServices;
     public static class User32 {

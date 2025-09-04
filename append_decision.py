@@ -1,4 +1,4 @@
-﻿import os, argparse, datetime as dt
+import os, argparse, datetime as dt
 
 parser = argparse.ArgumentParser(description="Append one Layer2 decision row.")
 parser.add_argument("--action", choices=["LONG","SHORT","FLAT"], default="SHORT")

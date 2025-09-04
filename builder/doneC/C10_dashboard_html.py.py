@@ -1,4 +1,4 @@
-﻿import pathlib, json, csv
+import pathlib, json, csv
 REP=pathlib.Path("reports"); LOGS=pathlib.Path("logs"); DOCS=pathlib.Path("docs")
 metrics = {}
 m = REP/"backtest_metrics.json"

@@ -1,4 +1,4 @@
-﻿import pathlib
+import pathlib
 p = pathlib.Path("src/helios/pipeline.py")
 p.parent.mkdir(parents=True, exist_ok=True)
 p.write_text(r"""

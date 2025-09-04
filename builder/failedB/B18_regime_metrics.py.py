@@ -1,4 +1,4 @@
-﻿import csv, pathlib, statistics as st, json
+import csv, pathlib, statistics as st, json
 from helios.layer1.ingest import load_prices
 p_dec=pathlib.Path("logs/decisions.csv")
 rows=list(csv.DictReader(p_dec.open("r",encoding="utf-8",errors="ignore"))) if p_dec.exists() else []

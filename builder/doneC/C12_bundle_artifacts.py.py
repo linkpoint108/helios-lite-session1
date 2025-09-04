@@ -1,4 +1,4 @@
-﻿import pathlib, zipfile, datetime
+import pathlib, zipfile, datetime
 ROOT=pathlib.Path(".")
 STAMP=datetime.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
 out=ROOT/"dist"/f"helios_lite_artifacts_{STAMP}.zip"

@@ -1,4 +1,4 @@
-﻿import os, sqlite3
+import os, sqlite3
 PROJ = r"C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub"
 DB   = os.path.join(PROJ, ".helios", "queue.db")
 con = sqlite3.connect(DB)

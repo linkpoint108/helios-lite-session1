@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 import csv, math, pathlib
 from dataclasses import dataclass
 from typing import List, Optional, Iterable

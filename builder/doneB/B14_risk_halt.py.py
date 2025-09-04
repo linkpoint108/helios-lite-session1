@@ -1,4 +1,4 @@
-﻿import csv, pathlib
+import csv, pathlib
 from helios.utils.io_utils import write_text_atomic
 E = pathlib.Path("logs/equity_v3.csv")
 rows=list(csv.DictReader(E.open("r",encoding="utf-8",errors="ignore"))) if E.exists() else []

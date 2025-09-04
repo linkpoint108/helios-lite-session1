@@ -1,4 +1,4 @@
-﻿import pathlib, re
+import pathlib, re
 p = pathlib.Path("src/helios/pipeline.py")
 txt = p.read_text(encoding="utf-8")
 if "RISK_HALT_PATCH" in txt:

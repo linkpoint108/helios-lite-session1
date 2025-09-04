@@ -1,4 +1,4 @@
-﻿import os, sys
+import os, sys
 import pandas as pd
 
 PATH = "logs/layer2_decisions.csv"

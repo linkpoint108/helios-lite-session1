@@ -1,4 +1,4 @@
-﻿from datetime import datetime, timezone
+from datetime import datetime, timezone
 import pandas as pd, pathlib
 from helios.layer1.ingest import load_prices
 df = load_prices("data/data_probe.csv")

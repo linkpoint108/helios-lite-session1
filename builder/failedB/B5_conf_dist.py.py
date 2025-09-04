@@ -1,4 +1,4 @@
-﻿import csv, pathlib, statistics as st
+import csv, pathlib, statistics as st
 p = pathlib.Path("logs/decisions.csv")
 rows = list(csv.DictReader(p.open("r",encoding="utf-8",errors="ignore"))) if p.exists() else []
 conf = [float(r.get("confidence","0") or 0) for r in rows if r.get("confidence")]

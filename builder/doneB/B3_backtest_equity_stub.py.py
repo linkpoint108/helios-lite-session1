@@ -1,4 +1,4 @@
-﻿import csv, pathlib
+import csv, pathlib
 from datetime import datetime, timezone
 LOGS = pathlib.Path("logs")
 dec = LOGS / "decisions.csv"

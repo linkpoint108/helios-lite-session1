@@ -1,4 +1,4 @@
-﻿import runpy, traceback, pathlib, sys, time
+import runpy, traceback, pathlib, sys, time
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LOG  = ROOT / "logs" / "pipeline_run.log"
 def log(msg):

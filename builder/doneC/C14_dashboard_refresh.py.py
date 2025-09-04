@@ -1,4 +1,4 @@
-﻿import pathlib, csv, json
+import pathlib, csv, json
 DOCS=pathlib.Path("docs"); REP=pathlib.Path("reports"); LOGS=pathlib.Path("logs")
 svg = (DOCS/"equity_curve.svg").read_text(encoding="utf-8") if (DOCS/"equity_curve.svg").exists() else "<!-- no chart -->"
 opt = REP/"z_optimizer.csv"

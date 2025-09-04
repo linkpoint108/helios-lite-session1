@@ -1,4 +1,4 @@
-﻿$proj  = "C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub"
+$proj  = "C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub"
 $logs  = Join-Path $proj "logs"
 $stamp = Get-Date -Format "yyyyMMdd"
 

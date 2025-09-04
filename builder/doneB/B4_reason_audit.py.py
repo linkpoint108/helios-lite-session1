@@ -1,4 +1,4 @@
-﻿import csv, collections, pathlib
+import csv, collections, pathlib
 rows = []
 p = pathlib.Path("logs/decisions.csv")
 if p.exists():

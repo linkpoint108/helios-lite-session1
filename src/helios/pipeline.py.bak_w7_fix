@@ -1,4 +1,4 @@
-﻿import os, csv, pathlib
+import os, csv, pathlib
 from datetime import datetime, timezone
 
 import pandas as pd

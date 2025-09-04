@@ -1,4 +1,4 @@
-﻿import pathlib
+import pathlib
 try:
     import pandas as pd
 except Exception:

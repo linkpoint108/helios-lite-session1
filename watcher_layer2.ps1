@@ -1,4 +1,4 @@
-﻿param([switch]$RunOnce=$false)
+param([switch]$RunOnce=$false)
 $ErrorActionPreference = "Stop"
 $proj   = "C:\Users\BenPlunkett\Documents\helios-lite-session1\agent_hub"
 $target = Join-Path $proj "logs\layer2_decisions.csv"

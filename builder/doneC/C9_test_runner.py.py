@@ -1,4 +1,4 @@
-﻿import subprocess, pathlib, sys
+import subprocess, pathlib, sys
 REP = pathlib.Path("reports"); REP.mkdir(exist_ok=True)
 out = REP/"tests_last.txt"
 cmds = [

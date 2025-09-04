@@ -1,4 +1,4 @@
-﻿import csv, pathlib
+import csv, pathlib
 rows=list(csv.DictReader(pathlib.Path("logs/decisions.csv").open("r",encoding="utf-8",errors="ignore"))) if pathlib.Path("logs/decisions.csv").exists() else []
 tail=rows[-50:]
 low=[r for r in tail if r.get("action") in ("LONG","SHORT") and float(r.get("confidence","0"))<0.12]

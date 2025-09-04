@@ -1,4 +1,4 @@
-﻿from helios.layer1.ingest import load_prices
+from helios.layer1.ingest import load_prices
 from helios.layer2.zsignal import zscore_signal
 import pathlib
 df = load_prices("data/data_probe.csv")

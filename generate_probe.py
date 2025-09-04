@@ -1,4 +1,4 @@
-﻿import csv, math, random
+import csv, math, random
 from datetime import datetime, timedelta, timezone
 
 out = r"data\data_probe.csv"

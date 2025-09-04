@@ -1,4 +1,4 @@
-﻿import os, time, shutil, json
+import os, time, shutil, json
 from pathlib import Path
 
 PROJ = Path(__file__).resolve().parents[1]
